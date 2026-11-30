@@ -1,1 +1,1 @@
-const speed = 28;
+const speed = 20;

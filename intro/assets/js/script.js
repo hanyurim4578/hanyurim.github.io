@@ -1,3 +1,4 @@
+
 function showImage(id) {
   const popup = document.getElementById(id);
 
