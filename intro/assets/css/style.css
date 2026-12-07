@@ -33,6 +33,26 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* 작품 제목 */
+.intro-title {
+  box-sizing: border-box;
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 120px;
+  margin-bottom: 30px;
+}
+
+/* 작가노트 중앙 정렬 */
+.artist-note {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 650px;       /* 글 폭: 이 숫자로 조절 */
+  margin: 80px auto;      /* 위아래 80px, 좌우 자동(중앙) */
+  padding: 0 20px;        /* 좁은 화면에서 양옆 여백 */
+  line-height: 1.7;       /* 줄 간격 */
+  word-break: keep-all;   /* 단어 중간에서 줄바꿈 방지 */
+}
+
 /* 문단 사이 넓히는 거 */
 .space {
   margin-top: 30px;

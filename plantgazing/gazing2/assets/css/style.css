@@ -68,6 +68,10 @@ html {
   font-size: 50px;
 }
 
+.spacehome {
+  font-size: 16px;
+}
+
 /* 랜덤 문장이 나타나는 영역 */
 .yeonsang-full {
   position: relative;

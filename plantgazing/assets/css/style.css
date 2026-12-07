@@ -56,7 +56,43 @@ html {
 .yeonsang-images img {
   width: 500px;
   height: auto;
+  transition: opacity 0.4s ease;
 }
+
+.yeonsang-images img:hover {
+  opacity: 0.5;
+}
+
+/* 작품 주변 텍스트 */
+.yeonsang-images {
+  position: relative;
+}
+
+.yeonsang-word {
+  position: absolute;
+  font-size: 15px;
+  z-index: 2;
+}
+
+/* 관계 - 왼쪽 */
+.word-1 {
+  left: 2%;
+  top: 15%;
+}
+
+/* 선택 - 가운데 아래 */
+.word-2 {
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%);
+}
+
+/* 마음 - 오른쪽 */
+.word-3 {
+  right: 1%;
+  top: 55%;
+}
+
 
 /* 하단 HOME */
 .bottom-home {

@@ -68,6 +68,54 @@ html {
   font-size: 50px;
 }
 
+.spacehome {
+   font-size: 16px;
+}
+
+
+
+
+/* 처음 흐릿하게 나타나서 선명해지기 */
+.space {
+  animation: questionFade 2.5s ease forwards;
+}
+
+@keyframes questionFade {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* 선명해진 후 깜빡이기 */
+.gazing-blink {
+  animation: blink 1.8s ease-in-out 2.5s infinite;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.15;
+  }
+}
+
+.space.gazing-blink {
+  animation: questionFade 2.5s ease forwards, blink 1.8s ease-in-out 2.5s infinite;
+}
+
+
+
+
+
+
 /* 랜덤 문장이 나타나는 영역 */
 .yeonsang-full {
   position: relative;
