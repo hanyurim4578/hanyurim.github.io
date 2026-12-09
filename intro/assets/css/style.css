@@ -46,7 +46,7 @@ html {
 .artist-note {
   box-sizing: border-box;
   width: 100%;
-  max-width: 650px;       /* 글 폭: 이 숫자로 조절 */
+  max-width: 600px;       /* 글 폭: 이 숫자로 조절 */
   margin: 80px auto;      /* 위아래 80px, 좌우 자동(중앙) */
   padding: 0 20px;        /* 좁은 화면에서 양옆 여백 */
   line-height: 1.7;       /* 줄 간격 */
@@ -150,7 +150,7 @@ html {
   position: fixed;
   left: 5%;
   transform: translateX(-50%);
-  bottom: 20px;
+  bottom: 888px;
   text-align: center;
   padding: 0;
 }
