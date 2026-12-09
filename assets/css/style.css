@@ -74,7 +74,7 @@ html {
   position: fixed;
   left: 5%;
   transform: translateX(-50%);
-  bottom: 888px;
+  top: 20px;
   text-align: center;
   padding: 0;
 }
