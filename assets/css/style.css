@@ -4,6 +4,8 @@
  box-sizing: border-box;
 }
 
+
+
 html, body {
   width: 100%;
   height: 100%;
@@ -39,40 +41,116 @@ html {
 
 /* 이미지 전체 영역 */
 .image-area {
+  position: relative;
   flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transform: translateY(-40px);
+  width: 100%;
+  min-height: 100vh;
 }
 
-/* 이미지 배열 */
+/* 기준점 = 초록 빈칸의 왼쪽 위 모서리 */
 .image-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 85px);
-  gap: 20px;
+  position: absolute;
+  left: 61%;      /* 빈칸의 가로 위치 */
+  top: 50%;       /* 빈칸의 세로 위치 */
+  width: 0;
+  height: 0;
 }
 
-/* 이미지 */
+/* 이미지 공통 */
 .image-grid img {
+  position: absolute;
   width: 85px;
   height: 85px;
   object-fit: cover;
   display: block;
 }
 
-/* 빈 칸 */
+/* 빈 칸 (기준점에 고정) */
+.image-grid a {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
 .empty-box {
   width: 85px;
   height: 85px;
   border: 1px solid #48b52a;
 }
 
+/* 이미지별 위치 (빈칸 기준 left, top) */
+.image-grid img:nth-child(1) { left: -436px; top:   -9px; }  /* 회색 마블 */
+.image-grid img:nth-child(2) { left: -650px; top: -300px; }  /* 진초록 잎 */
+.image-grid img:nth-child(3) { left: -501px; top:   96px; }  /* 청록 줄무늬 */
+.image-grid img:nth-child(4) { left:  500px; top:   96px; }  /* 연초록 핑크 */
+.image-grid img:nth-child(5) { left:  166px; top:  300px; }  /* 초록 갈색 점 */
+.image-grid img:nth-child(6) { left: -244px; top:   96px; }  /* 갈색 초록 */
+.image-grid img:nth-child(7) { left: -146px; top:  158px; }  /* 진초록 베이지 */
+.image-grid img:nth-child(8) { left: -270px; top: -106px; }  /* 흰 바탕 청록 */
+.image-grid img:nth-child(9) { left:   72px; top: -220px; }  /* 회색 바탕 올리브 */
+
+
+
+/* 이미지가 초록 박스 위를 지나가도록 */
+.image-grid a {
+  z-index: 1;
+}
+
+.image-grid img {
+  z-index: 2;
+  pointer-events: none;   /* 이미지 아래 초록 박스 클릭이 막히지 않게 */
+  transition: transform 1.2s ease-out;
+}
+
+/* 처음에는 숨김 */
+.image-grid img {
+  opacity: 0;
+  transition: transform 1.2s ease-out, opacity 0.6s ease-out;
+}
+
+/* 나타난 상태 */
+.image-grid img.show {
+  opacity: 1;
+}
+
+
+/* 이미지 뒤에 숨은 글자 (image-grid와 같은 기준점) */
+.text-grid {
+  position: absolute;
+  left: 61%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  z-index: 1;          /* 이미지(z-index: 2)보다 아래 */
+}
+
+.word {
+  position: absolute;
+  width: 85px;          /* 이미지와 같은 크기의 칸 안에서 가운데 정렬 */
+  height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+
+/* 각 글자 위치 = 해당 이미지의 위치 */
+.w-hanyurim-kr { left: -650px; top: -300px; }  /* 2번 */
+.w-hanyurim-en { left: -270px; top: -106px; }  /* 8번 */
+.w-works       { left: -501px; top:   96px; }  /* 3번 */
+.w-behind      { left: -244px; top:   96px; }  /* 6번 */
+.w-note        { left: -146px; top:  158px; }  /* 7번 */
+.w-pulmung     { left:  500px; top:   96px; }  /* 4번 */
+
 
 /* 하단 HOME */
 .bottom-home {
   position: fixed;
-  left: 5%;
+  left: 4%;
   transform: translateX(-50%);
   top: 20px;
   text-align: center;

@@ -30,13 +30,98 @@
       <img src="https://d2w9rnfcy7mm78.cloudfront.net/53402018/original_f92cf50f0e69d42c880fbb4ca637046c.jpg?1795865152?bc=0" alt="">
       <img src="https://d2w9rnfcy7mm78.cloudfront.net/53402020/original_cf741d69e41a032694990bb7d2d5fcbd.jpg?1795865152?bc=0" alt="">
       <img src="https://d2w9rnfcy7mm78.cloudfront.net/53402016/original_a83ca194790341efa8aad9eecf217636.jpg?1795865152?bc=0" alt="">
-      <img src="https://d2w9rnfcy7mm78.cloudfront.net/53402019/original_c2b825b9c275dea0e15653f8247b3255.jpg?1795865152?bc=0" alt="">
+      <img src="https://d2w9rnfcy7mm78.cloudfront.net/54048612/original_e859ca61438e0885219509e8af3be7f8.jpg?1796791876?bc=0" alt="">
 
       <!-- 빈 칸 -->
       <a href="intro/index.html"><div class="empty-box"></div></a>
 
     </div>
   </div>
+
+
+ <!-- 이미지 움직임 -->
+<script>
+(function () {
+  const imgs = Array.from(document.querySelectorAll('.image-grid img'));
+  const RADIUS = 120;     // 이 거리 안으로 커서가 오면 밀려남
+  const STRENGTH = 0.1;  // 밀리는 세기 (클수록 멀리 튕김)
+
+  // 각 이미지의 이동량을 저장
+  const state = imgs.map(() => ({ x: 0, y: 0 }));
+
+  window.addEventListener('mousemove', function (e) {
+    imgs.forEach(function (img, i) {
+      const r = img.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+
+      const dx = cx - e.clientX;
+      const dy = cy - e.clientY;
+      const dist = Math.hypot(dx, dy) || 1;
+
+      if (dist < RADIUS) {
+        const push = (RADIUS - dist) * STRENGTH;
+        let nx = state[i].x + (dx / dist) * push;
+        let ny = state[i].y + (dy / dist) * push;
+
+        // 화면 밖으로 완전히 나가지 않게 제한
+        const margin = 10;
+        const minX = -r.left + state[i].x + margin;
+        const maxX = window.innerWidth - r.right + state[i].x - margin;
+        const minY = -r.top + state[i].y + margin;
+        const maxY = window.innerHeight - r.bottom + state[i].y - margin;
+        nx = Math.min(Math.max(nx, minX), maxX);
+        ny = Math.min(Math.max(ny, minY), maxY);
+
+        state[i].x = nx;
+        state[i].y = ny;
+        img.style.transform = 'translate(' + nx + 'px, ' + ny + 'px)';
+      }
+    });
+  });
+})();
+</script>
+
+
+ <!-- 이미지 뜨기 -->
+<script>
+(function () {
+  const imgs = Array.from(document.querySelectorAll('.image-grid img'));
+
+ // 나타나는 순서 (HTML의 이미지 번호 1~9)
+const order = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+// 무작위로 섞기
+for (let i = order.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [order[i], order[j]] = [order[j], order[i]];
+}
+
+  const START_DELAY = 400;   // 페이지가 열린 뒤 첫 이미지까지의 시간(ms)
+  const INTERVAL = 120;      // 이미지 사이 간격(ms)
+
+  order.forEach(function (n, i) {
+    const img = imgs[n - 1];
+    setTimeout(function () {
+      img.classList.add('show');
+    }, START_DELAY + i * INTERVAL);
+  });
+})();
+</script>
+
+<!-- 이미지 뒤에 숨은 글자 -->
+<div class="text-grid">
+  <span class="word w-hanyurim-kr">한유림</span>
+  <span class="word w-hanyurim-en">Han Yurim</span>
+  <span class="word w-works">WORK'S</span>
+  <span class="word w-behind">BEHIND</span>
+  <span class="word w-note">NOTE</span>
+  <span class="word w-pulmung">풀멍</span>
+</div>
+
+html, body {
+  overflow: hidden;
+}
 
 
 <!-- 첫페이지로 돌아가기 -->

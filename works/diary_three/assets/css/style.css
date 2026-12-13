@@ -94,9 +94,9 @@ html {
 /* 하단 HOME */
 .bottom-home {
   position: fixed;
-  left: 5%;
+  left: 4%;
   transform: translateX(-50%);
-  bottom: 888px;
+  top: 20px;
   text-align: center;
   padding: 0;
 }

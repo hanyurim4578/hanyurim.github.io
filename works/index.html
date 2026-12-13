@@ -23,6 +23,7 @@
   <div class="works-item item-one">
     <a href="diary_one/index.html">
       <img src="../worksimage/img_one.jpg" alt="작품 1">
+      <span class="title">썩어가는</span>
 
     </a>
   </div>
@@ -30,6 +31,7 @@
   <div class="works-item item-two">
     <a href="diary_two/index.html">
       <img src="../worksimage/img_two.jpg" alt="작품 2">
+      <span class="title">연상1</span>
      
     </a>
   </div>
@@ -37,6 +39,7 @@
   <div class="works-item item-three">
     <a href="diary_three/index.html">
       <img src="../worksimage/img_three.jpg" alt="작품 3">
+      <span class="title">결</span>
       
     </a>
   </div>
@@ -44,6 +47,7 @@
   <div class="works-item item-four">
     <a href="diary_four/index.html">
       <img src="../worksimage/img_four.jpg" alt="작품 4">
+      <span class="title">말라가는</span>
       
     </a>
   </div>
@@ -51,6 +55,7 @@
   <div class="works-item item-five">
     <a href="diary_five/index.html">
       <img src="../worksimage/img_five.png" alt="작품 5">
+      <span class="title">얽일힘상</span>
       
     </a>
   </div>
@@ -58,6 +63,7 @@
   <div class="works-item item-six">
     <a href="diary_six/index.html">
       <img src="../worksimage/img_six.jpg" alt="작품 6">
+      <span class="title">ㄱ ㅕ ㅂ 1</span>
      
     </a>
   </div>
@@ -65,6 +71,7 @@
   <div class="works-item item-seven">
     <a href="diary_seven/index.html">
       <img src="../worksimage/img_seven.jpg" alt="작품 7">
+      <span class="title">ㄱ ㅕ ㅂ 2</span>
      
     </a>
   </div>
@@ -72,6 +79,7 @@
   <div class="works-item item-eight">
     <a href="diary_eight/index.html">
       <img src="../worksimage/img_eight.jpg" alt="작품 8">
+      <span class="title">연상2</span>
       
     </a>
   </div>
@@ -79,6 +87,7 @@
   <div class="works-item item-nine">
     <a href="diary_nine/index.html">
       <img src="../worksimage/img_nine.jpg" alt="작품 9">
+      <span class="title">연상3</span>
       
     </a>
   </div>
@@ -100,6 +109,70 @@
     }
   }, { passive: false });
 </script>
+
+
+<script>
+(function () {
+  const items = document.querySelectorAll('.works-item');
+  const CLICK_LIMIT = 5;   // 이 거리(px)보다 적게 움직이면 클릭으로 인정
+
+  // 브라우저 기본 링크/이미지 드래그 완전 차단
+  document.querySelectorAll('.works-item a, .works-item img').forEach(function (el) {
+    el.setAttribute('draggable', 'false');
+    el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  });
+
+  items.forEach(function (item) {
+    let x = 0, y = 0;
+    let startX, startY, baseX, baseY;
+    let moved = 0;
+    let dragging = false;
+
+    item.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;          // 왼쪽 버튼만
+      dragging = true;
+      moved = 0;
+      startX = e.clientX;
+      startY = e.clientY;
+      baseX = x;
+      baseY = y;
+      item.classList.add('dragging');
+    });
+
+    // 커서가 이미지 밖으로 나가도 따라오도록 window에서 받음
+    window.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      moved = Math.max(moved, Math.hypot(dx, dy));
+      if (moved > CLICK_LIMIT) {
+        x = baseX + dx;
+        y = baseY + dy;
+        item.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+      }
+    });
+
+    function end() {
+      if (!dragging) return;
+      dragging = false;
+      item.classList.remove('dragging');
+    }
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+
+    // 드래그했으면 링크 이동을 막고, 클릭이면 그대로 이동
+    item.addEventListener('click', function (e) {
+      if (moved > CLICK_LIMIT) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+  });
+})();
+</script>
+
+
+
 
 </body>
 </html>
