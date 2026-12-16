@@ -4,7 +4,7 @@
  box-sizing: border-box;
 }
 
-
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap');
 
 html, body {
   width: 100%;
@@ -14,7 +14,12 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  font-family: sans-serif;
+  font-family: 'IBM Plex Sans KR', sans-serif;
+  background-color: #FDFEFA
+}
+
+.mainclick h3 {
+  font-weight: 400;
 }
 
 a {
@@ -142,6 +147,15 @@ html {
 
 .gray-notice p {
   color: #CCCCCC;
+}
+
+
+.work-text p {
+  font-size: 15px;
+  line-height: 1.8;
+  letter-spacing: -0.01em;
+  color: #4C4E49;
+  word-break: keep-all;
 }
 
 @media screen and (max-width: 704px) {

@@ -4,6 +4,7 @@
  box-sizing: border-box;
 }
 
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap');
 
 
 html, body {
@@ -15,7 +16,12 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  font-family: sans-serif;
+  font-family: 'IBM Plex Sans KR', sans-serif;
+  background-color: #FDFEFA;
+}
+
+.mainclick h3 {
+  font-weight: 400;
 }
 
 a {
@@ -33,6 +39,20 @@ a {
   top: 20px;
   right: 40px;
   z-index: 9999;
+}
+
+/* HOME + 상단바: 올리브 */
+.mainclick a {
+  color: #22251D;
+}
+
+.bottom-home a {
+  color: #22251D;
+}
+
+/* 나머지 텍스트: 회색 */
+.word {
+  color: #4C4E49;
 }
 
 html {
@@ -63,6 +83,7 @@ html {
   height: 85px;
   object-fit: cover;
   display: block;
+  box-shadow: 0 1px 10px rgba(50, 55, 40, 0.09);
 }
 
 /* 빈 칸 (기준점에 고정) */
@@ -75,8 +96,10 @@ html {
 .empty-box {
   width: 85px;
   height: 85px;
-  border: 1px solid #48b52a;
+  background-color: #FFFFFF;
+  box-shadow: 0 1px 10px rgba(50, 55, 40, 0.03);
 }
+
 
 /* 이미지별 위치 (빈칸 기준 left, top) */
 .image-grid img:nth-child(1) { left: -436px; top:   -9px; }  /* 회색 마블 */
@@ -145,6 +168,10 @@ html {
 .w-behind      { left: -244px; top:   96px; }  /* 6번 */
 .w-note        { left: -146px; top:  158px; }  /* 7번 */
 .w-pulmung     { left:  500px; top:   96px; }  /* 4번 */
+
+html, body {
+  overflow: hidden;
+}
 
 
 /* 하단 HOME */
