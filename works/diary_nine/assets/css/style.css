@@ -4,6 +4,7 @@
  box-sizing: border-box;
 }
 
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap');
 
 html, body {
   width: 100%;
@@ -13,7 +14,17 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  font-family: sans-serif;
+  font-family: 'IBM Plex Sans KR', sans-serif;
+  background-color: #FDFEFA;
+}
+
+.mainclick h3 {
+  font-weight: 400;
+}
+
+.mainclick a,
+.bottom-home a {
+  color: #22251D;
 }
 
 a {
@@ -44,6 +55,9 @@ html {
   font-weight: bold;
   margin-top: 150px;
   margin-bottom: 30px;
+  font-family: 'IBM Plex Sans KR', sans-serif;
+  font-weight: 500;
+  color: #22251D;
 }
 
 /* plantgazing으로 넘어가기 */
@@ -53,7 +67,7 @@ html {
 }
 
 .stay-more a {
-  color: black;
+  
   text-decoration: none;
   transition: opacity 0.3s ease;
 }
@@ -62,9 +76,9 @@ html {
   opacity: 0.35;
 }
 
-/* 문단 사이 넓히는 거 */
-.space {
-  margin-top: 30px;
+.stay-more a {
+  font-family: 'IBM Plex Sans KR', sans-serif;
+  color: #4C4E49;
 }
 
 /* diary */
@@ -88,12 +102,46 @@ html {
   display: block;
 }
 
+.work-image1 img {
+  width: auto;
+  height: 330px;
+  display: block;
+}
+
+.work-image2 img {
+  width: auto;
+  height: 220px;
+  display: block;
+}
+
+.work-image3 img {
+  width: auto;
+  height: 240px;
+  display: block;
+}
+
+
 .work-text {
   width: 250px;
   text-align: left;
 }
 
+.work-text2 {
+  width: 450px;
+  text-align: center;
+  font-family: 'IBM Plex Sans KR', sans-serif;
+}
 
+.work-text.work-text2 p {
+  color: #6F716C;
+}
+
+.work-text3 {
+  width: 450px;
+  text-align: center;
+  font-family: 'IBM Plex Sans KR', sans-serif;
+  color: #4C4E49;
+}
 
 
 /* 하단 HOME */
@@ -113,6 +161,9 @@ html {
   font-weight: normal;
   margin-top: 50px;
   margin-bottom: 30px;
+  font-family: 'IBM Plex Sans KR', sans-serif;
+  font-weight: 400;
+  color: #4C4E49;
 }
 
 .work-layout.last {
@@ -150,6 +201,14 @@ html {
   opacity: 1;
 }
 
+.work-text p {
+  font-size: 15px;
+  line-height: 1.8;
+  letter-spacing: -0.01em;
+  color: #4C4E49;
+  word-break: keep-all;
+}
+
 .gray-notice {
   text-align: center;
   margin: 30px 0;
@@ -157,8 +216,68 @@ html {
 
 .gray-notice p {
   color: #CCCCCC;
+  animation: noticeBlink 2.5s ease-in-out infinite;
 }
 
+@keyframes noticeBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.15;
+  }
+}
+
+/* 옆 메뉴 */
+.side-menu {
+  position: fixed;
+  left: 45px;
+  top: 150px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.side-menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  font-family: 'IBM Plex Sans KR', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #4C4E49;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: font-size 0.3s ease;
+}
+
+.side-menu a::before {
+  content: "··";
+}
+
+/* 마우스를 올리면 크기만 커짐 */
+.side-menu a:hover {
+  font-size: 15px;
+}
+
+/* 현재 작품 */
+.side-menu a.current {
+  height: 48px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #22251D;
+}
+
+
+/* 화면이 좁을 때는 글과 겹치지 않게 숨김 */
+@media (max-width: 1100px) {
+  .side-menu {
+    display: none;
+  }
+}
 
 
 @media screen and (max-width: 704px) {

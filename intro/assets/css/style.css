@@ -4,18 +4,43 @@
  box-sizing: border-box;
 }
 
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap');
+
 
 body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  font-family: sans-serif;
+  font-family: 'IBM Plex Sans KR', sans-serif;
+
+  background-color: #FDFEFA;
 }
 
 a {
   text-decoration: none;
   color: black;
 }
+
+.mainclick h3 {
+  font-weight: 400;
+}
+
+/* HOME + 상단바: 올리브 */
+.mainclick a {
+  color: #22251D;
+}
+
+.bottom-home a {
+  color: #22251D;
+}
+
+/* 나머지 텍스트: 회색 */
+.word {
+  color: #4C4E49;
+}
+
+
+
 
 /* 상단바 */
 .mainclick {
@@ -40,6 +65,9 @@ html {
   font-weight: bold;
   margin-top: 120px;
   margin-bottom: 30px;
+  font-family: 'IBM Plex Sans KR', sans-serif;
+  font-weight: 500;
+  color: #22251D;
 }
 
 /* 작가노트 중앙 정렬 */
@@ -56,7 +84,17 @@ html {
 /* 문단 사이 넓히는 거 */
 .space {
   margin-top: 30px;
+  word-break: keep-all;
 }
+
+.artist-note p {
+  font-size: 15px;
+  line-height: 2.0;
+  letter-spacing: -0.01em;
+  color: #4C4E49;
+  word-break: keep-all;
+}
+
 
 /* 작업 사진 팝업 */
 .click-word {
@@ -104,10 +142,6 @@ html {
   transform: translate(-50%, -50%);
 }
 
-.inline-popup .popup-content img {
-  width: 300px;
-}
-
 
 
 /* 작업 이름과 더보기 */
@@ -120,8 +154,10 @@ html {
 
 .work-info a {
   text-decoration: underline;
-  color: black;
+  font-family: 'IBM Plex Sans KR', sans-serif;
+  color: #22251D;
   cursor: pointer;
+  font-size: 14px;
 }
 
 .work-item {
@@ -131,19 +167,18 @@ html {
 }
 
 .work-item img{
-	width: 250px;
-	height: auto;
+	width: auto;
+	height: 450px;
 }
 
-
-/* 팝업 이미지 크기 고정 */
+/* 팝업 이미지: 세로 통일, 가로는 비율대로 */
 .popup-content img {
-  width: 300px;
-  max-width: 300px;
-  height: auto;
-  object-fit: contain;
+  height: 450px;
+  width: auto;
+  max-width: none;
   flex-shrink: 0;
 }
+
 
 /* 하단 HOME */
 .bottom-home {

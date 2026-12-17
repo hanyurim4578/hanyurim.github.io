@@ -4,7 +4,7 @@
  box-sizing: border-box;
 }
 
-
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap');
 
 html, body {
   width: 100%;
@@ -15,8 +15,26 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  font-family: sans-serif;
+  font-family: 'IBM Plex Sans KR', sans-serif;
+
+  background-color: #FDFEFA;
 }
+
+.mainclick h3 {
+  font-weight: 400;
+}
+
+
+/* HOME + 상단바: 올리브 */
+.mainclick a {
+  color: #22251D;
+}
+
+.bottom-home a {
+  color: #22251D;
+}
+
+
 
 a {
   text-decoration: none;
@@ -63,6 +81,11 @@ html {
     opacity: 1;
     filter: blur(0);
   }
+}
+
+.gazing-title a {
+  font-family: 'IBM Plex Sans KR', sans-serif;
+  color: #4C4E49;
 }
 
 

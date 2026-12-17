@@ -4,7 +4,7 @@
  box-sizing: border-box;
 }
 
-
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap');
 
 
 html, body {
@@ -16,12 +16,31 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  font-family: sans-serif;
+  font-family: 'IBM Plex Sans KR', sans-serif;
+  background-color: #FDFEFA;
 }
 
 a {
   text-decoration: none;
   color: black;
+}
+
+.mainclick h3 {
+  font-weight: 400;
+}
+
+/* HOME + 상단바: 올리브 */
+.mainclick a {
+  color: #22251D;
+}
+
+.bottom-home a {
+  color: #22251D;
+}
+
+/* 나머지 텍스트: 회색 */
+.word {
+  color: #4C4E49;
 }
 
 /* 상단바 */
@@ -94,6 +113,10 @@ html {
 }
 
 .space.gazing-blink {
+  font-family: 'IBM Plex Sans KR', sans-serif;
+  font-weight: 400;
+  color: #4C4E49;
+  word-break: keep-all;
   animation: questionFade 2.5s ease forwards, blink 1.8s ease-in-out 2.5s infinite;
 }
 
@@ -177,14 +200,18 @@ html {
 
   font-size: 28px;
   cursor: pointer;
+  color: #4C4E49;
 }
 
 /* 문장 */
 #randomSentence {
+  font-family: 'IBM Plex Sans KR', sans-serif;
+  font-weight: 400;
   font-size: 18px;
-  color: black;
+  color: #4C4E49;
   text-align: center;
   line-height: 1.8;
+  word-break: keep-all;
 }
 
 /* 하단 HOME */
