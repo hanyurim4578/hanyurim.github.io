@@ -17,6 +17,7 @@
 <h3><a href="../beforegazing1/index.html">PLANT GAZING</a></h3>
 </div>
 
+
   <span class="yeonsang-word word-1">관계</span>
   <span class="yeonsang-word word-2">선택</span>
   <span class="yeonsang-word word-3">마음</span>
@@ -49,6 +50,32 @@
 <div class="bottom-home">
   <p class="space"><a href="../index.html">HOME</a></p>
 </div>
+
+<script>
+(function () {
+  function centerScroll() {
+    const root = document.documentElement;
+    window.scrollTo(
+      (root.scrollWidth - root.clientWidth) / 2,
+      window.scrollY
+    );
+  }
+
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";   // 새로고침 때 이전 위치로 돌아가는 것 방지
+  }
+
+  window.addEventListener("load", centerScroll);
+  window.addEventListener("pageshow", centerScroll);
+
+  let lastWidth = window.innerWidth;
+  window.addEventListener("resize", function () {
+    if (window.innerWidth === lastWidth) return;   // 가로폭이 바뀔 때만
+    lastWidth = window.innerWidth;
+    centerScroll();
+  });
+})();
+</script>
 
 	<script src="assets/js/script.js"></script>
 </body>

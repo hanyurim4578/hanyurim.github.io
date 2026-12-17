@@ -106,7 +106,7 @@
   worksContainer.addEventListener('wheel', function(e) {
     if (e.deltaY !== 0) {
       e.preventDefault();
-      worksContainer.scrollLeft += e.deltaY;
+      window.scrollBy(e.deltaY, 0);
     }
   }, { passive: false });
 </script>
@@ -172,7 +172,28 @@
 })();
 </script>
 
+<script>
+(function () {
+  function centerScroll() {
+    const root = document.documentElement;
+    window.scrollTo((root.scrollWidth - root.clientWidth) / 2, 0);
+  }
 
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+
+  window.addEventListener("load", centerScroll);
+  window.addEventListener("pageshow", centerScroll);
+
+  let lastWidth = window.innerWidth;
+  window.addEventListener("resize", function () {
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
+    centerScroll();
+  });
+})();
+</script>
 
 
 </body>

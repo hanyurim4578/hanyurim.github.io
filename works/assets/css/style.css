@@ -313,6 +313,21 @@ a {
   padding: 0;
 }
 
+/* 창을 줄여도 배치 유지 + 좌우 스크롤 */
+html {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+body {
+  overflow: visible;
+  font-family: 'IBM Plex Sans KR', sans-serif;
+}
+
+.works-container {
+  width: 100%;
+  min-width: 1600px;   /* 이보다 좁아지면 배치는 그대로, 좌우바 생김 */
+}
 
 @media screen and (max-width: 704px) {
 }

@@ -169,9 +169,6 @@ html {
 .w-note        { left: -146px; top:  158px; }  /* 7번 */
 .w-pulmung     { left:  500px; top:   96px; }  /* 4번 */
 
-html, body {
-  overflow: hidden;
-}
 
 
 /* 하단 HOME */
@@ -182,6 +179,19 @@ html, body {
   top: 20px;
   text-align: center;
   padding: 0;
+}
+
+html {
+  overflow-x: auto;    /* 좌우 스크롤 허용 */
+  overflow-y: hidden;  /* 위아래 스크롤은 막기 */
+}
+
+body {
+  position: relative;  /* 그림과 숨은 글자가 같은 기준을 쓰도록 */
+  margin: 0;
+  width: 100%;
+  min-width: 1620px;   /* 이보다 좁아지면 좌우바 생김 */
+  overflow: visible;
 }
 
 @media screen and (max-width: 704px) {

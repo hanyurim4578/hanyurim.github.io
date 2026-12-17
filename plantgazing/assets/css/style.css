@@ -60,16 +60,16 @@ html {
 
 /* 연상 작품 이미지 가로 배치 */
 .yeonsang-images {
+  position: relative;
   display: flex;
-  justify-content: center;
-  gap: 15px;
-  
-
+  justify-content: safe center;
   align-items: center;
-  
+  gap: 15px;
+
+  width: max-content;
+  min-width: 100%;
 
   height: calc(100vh - 80px);
-
   transform: translateY(50px);
 }
 

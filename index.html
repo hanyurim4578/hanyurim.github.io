@@ -125,6 +125,34 @@ for (let i = order.length - 1; i > 0; i--) {
   <p class="space"><a href="index.html">HOME</a></p>
 </div>
 
+<script>
+(function () {
+  function centerScroll() {
+    const box = document.querySelector('.empty-box');
+    if (!box) return;
+
+    const root = document.documentElement;
+    const anchorX = box.getBoundingClientRect().left + window.scrollX;
+    const center = anchorX - 32;   // 그림 전체의 가운데
+
+    window.scrollTo(center - root.clientWidth / 2, 0);
+  }
+
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
+
+  window.addEventListener("load", centerScroll);
+  window.addEventListener("pageshow", centerScroll);
+
+  let lastWidth = window.innerWidth;
+  window.addEventListener("resize", function () {
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
+    centerScroll();
+  });
+})();
+</script>
 
 	<script src="assets/js/script.js"></script>
 </body>
