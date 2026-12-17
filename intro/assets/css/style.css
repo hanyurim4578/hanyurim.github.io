@@ -173,10 +173,16 @@ html {
 
 /* 팝업 이미지: 세로 통일, 가로는 비율대로 */
 .popup-content img {
-  height: 450px;
+  height: 400px;
   width: auto;
   max-width: none;
   flex-shrink: 0;
+  box-shadow: 0 1px 10px rgba(50, 55, 40, 0.09);
+}
+
+.popup-content img[src$="img_five.png"] {
+  box-shadow: none;
+  filter: drop-shadow(0 1px 5px rgba(50, 55, 40, 0.09));
 }
 
 
