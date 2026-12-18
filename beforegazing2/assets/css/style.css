@@ -83,7 +83,9 @@ html {
 
   text-align: center;
   font-size: 30px;
-  white-space: nowrap;
+  width: max-content;     /* 넓을 때는 한 줄 */
+  max-width: 90vw;        /* 좁아지면 화면 폭의 90%에서 줄바꿈 */
+  word-break: keep-all;   /* 단어 중간에서 끊기지 않게 */
 
   opacity: 0;
   filter: blur(6px);
