@@ -202,7 +202,7 @@ const sentences = [
 
 let previousSentence = -1;
 try {
-  const saved = localStorage.getItem("gazingPrev_relation");
+  const saved = localStorage.getItem("gazingPrev_mind");
   if (saved !== null) previousSentence = Number(saved);
 } catch (e) {}
 
@@ -217,7 +217,7 @@ area.addEventListener("click", function() {
 
 previousSentence = randomIndex;
   try {
-    localStorage.setItem("gazingPrev_relation", randomIndex);
+    localStorage.setItem("gazingPrev_mind", randomIndex);
   } catch (e) {}
 
   sentence.textContent = sentences[randomIndex];
