@@ -360,5 +360,41 @@ body {
   .bottom-home { left: 16px; top: 16px; transform: none; }
 }
 
+/* ===== 모바일: 작품 배치 ===== */
+@media (max-width: 600px) and (max-aspect-ratio: 1/1) {
+
+  /* 상자를 화면 전체로 */
+  .works-container {
+    width: 100%;
+    height: 100dvh;
+    aspect-ratio: auto;
+    margin: 0;
+  }
+
+  /* 그림 크기: 화면 가로폭 기준 */
+  .works-item img {
+    height: 24cqw;
+    width: auto;
+  }
+  .item-five img {
+    height: 18cqw;
+    width: auto;
+  }
+
+  /* 제목 글씨 */
+  .works-item .title { font-size: 11px; }
+
+  /* 세로 화면용 위치 (left: 가로 %, top: 세로 %) */
+  .item-two   { left:  6%; top: 12%; }
+  .item-eight { left: 40%; top:  9%; }
+  .item-nine  { left: 68%; top: 17%; }
+  .item-one   { left: 22%; top: 27%; }
+  .item-four  { left: 62%; top: 36%; }
+  .item-five  { left:  6%; top: 44%; }
+  .item-three { left: 36%; top: 49%; }
+  .item-six   { left:  8%; top: 63%; }
+  .item-seven { left: 56%; top: 66%; }
+}
+
 @media screen and (max-width: 704px) {
 }
