@@ -232,5 +232,13 @@ html {
   cursor: grabbing;
 }
 
+/* 상단바 모바일 전용 */
+@media (max-width: 600px) {
+  .mainclick { top: 16px; right: 16px; gap: 14px; }
+  .mainclick h3,
+  .bottom-home p { margin: 0; font-size: 14px; }
+  .bottom-home { left: 16px; top: 16px; transform: none; }
+}
+
 @media screen and (max-width: 704px) {
 }
