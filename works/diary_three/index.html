@@ -332,7 +332,8 @@
 
   function fit() {
     const w = window.innerWidth;
-    const z = Math.min(MAX, Math.max(MIN, w / BASE));
+    const isMobile = w <= 600;
+    const z = isMobile ? 1 : Math.min(MAX, Math.max(MIN, w / BASE));
     document.documentElement.style.zoom = z;
     document.documentElement.style.setProperty("--inv-zoom", 1 / z);   // 추가
     document.documentElement.classList.toggle("hide-menu", w < HIDE_BELOW);

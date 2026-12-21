@@ -252,15 +252,16 @@ html {
   zoom: var(--inv-zoom, 1);
 }
 
-/* 상단바: 노트 페이지와 동일 */
+/* ===== 모바일 (600px 이하) ===== */
 @media (max-width: 600px) {
+
+  /* 상단바: 노트 페이지와 동일 */
   .mainclick { top: 16px; right: 16px; gap: 14px; }
   .mainclick h3,
   .bottom-home p { margin: 0; font-size: 14px; }
-  .bottom-home { left: 16px; top: 16px; transform: none; }
-}
+  .bottom-home { left: 16px; top: 16px; transform: none; z-index: 9999; }
 
-@media (max-width: 768px) {
+  /* 스크롤된 본문이 상단바 뒤로 비치지 않게 (눈에는 안 보임) */
   body::before {
     content: "";
     position: fixed;
@@ -269,46 +270,50 @@ html {
     background: #FDFEFA;
     z-index: 9998;
   }
-  .bottom-home { z-index: 9999; }   /* 막대에 가려지지 않게 */
   body { padding-top: 52px; }
-
-  /* ...이어서 .work-layout 등 기존 레이아웃 규칙 */
-}
-
-  body { padding-top: 52px; }
-
-  /* 좌우 배치 유지 + 화면 비율에 맞춰 유동 너비 */
-  .work-layout {
-    width: 100%;
-    padding: 0 5vw;
-    gap: 4vw;
-    margin: 40px 0;
-    justify-content: center;
-    align-items: flex-start;
-  }
-
-  .work-text {
-    flex: 1 1 0;
-    min-width: 0;
-    width: auto;
-  }
-  .work-text2,
-  .work-text3 { max-width: 450px; }
-
-  .work-text p { font-size: 13px; line-height: 1.8; }
-
-  .work-image { flex: 0 0 38%; }
-  .work-image img { width: 100%; }
-
-  /* 사진 2장 묶음 */
-  .work-images { flex: 0 0 42%; gap: 2vw; }
-  .work-images .work-image { flex: 1; min-width: 0; }
-
-  /* 마지막 세로형 사진 */
-  .work-image.work-image1 { flex: 0 1 auto; }
-  .work-image1 img { width: auto; max-width: 100%; height: auto; max-height: 300px; }
 
   .diary-title { margin-top: 60px; }
   .work-text1 { margin-top: 30px; }
+
+  /* 사진 위, 글 아래로 세로 배치 */
+  .work-layout {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+    margin: 40px 0;
+    padding: 0 24px;
+  }
   .work-layout.last { margin-bottom: 80px; }
+
+  .work-image,
+  .work-images { order: 1; }
+  .work-text   { order: 2; }
+
+  /* 고정 너비 해제 */
+  .work-text,
+  .work-text2,
+  .work-text3 { width: 100%; max-width: 420px; }
+  .work-text p { font-size: 14px; }
+
+  /* 사진 1장: 화면 너비에 맞춰 */
+  .work-layout .work-image img {
+    width: 100%;
+    height: auto;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  /* 사진 2장 묶음은 가로로 나란히 */
+  .work-images {
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 420px;
+    gap: 10px;
+  }
+  .work-images .work-image { flex: 1; min-width: 0; }
+  .work-layout .work-images .work-image img { max-width: none; }
+}
+
+@media screen and (max-width: 704px) {
 }
