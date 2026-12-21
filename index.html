@@ -43,13 +43,13 @@
 <script>
 (function () {
   const imgs = Array.from(document.querySelectorAll('.image-grid img'));
-  const RADIUS = 120;     // 이 거리 안으로 커서가 오면 밀려남
+  const RADIUS = window.innerWidth <= 600 ? 80 : 120;     // 이 거리 안으로 커서가 오면 밀려남
   const STRENGTH = 0.1;  // 밀리는 세기 (클수록 멀리 튕김)
 
   // 각 이미지의 이동량을 저장
   const state = imgs.map(() => ({ x: 0, y: 0 }));
 
-  window.addEventListener('mousemove', function (e) {
+  window.addEventListener('pointermove', function (e) {
     imgs.forEach(function (img, i) {
       const r = img.getBoundingClientRect();
       const cx = r.left + r.width / 2;
