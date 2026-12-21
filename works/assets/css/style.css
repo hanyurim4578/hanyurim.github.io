@@ -385,15 +385,15 @@ body {
   .works-item .title { font-size: 11px; }
 
   /* 세로 화면용 위치 (left: 가로 %, top: 세로 %) */
-  .item-two   { left:  6%; top: 12%; }
-  .item-eight { left: 40%; top:  9%; }
-  .item-nine  { left: 68%; top: 17%; }
-  .item-one   { left: 22%; top: 27%; }
-  .item-four  { left: 62%; top: 36%; }
-  .item-five  { left:  6%; top: 44%; }
-  .item-three { left: 36%; top: 49%; }
-  .item-six   { left:  8%; top: 63%; }
-  .item-seven { left: 56%; top: 66%; }
+  .item-two   { left:  10%; top: 25%; }
+  .item-eight { left: 40%; top:  15%; }
+  .item-nine  { left: 80%; top: 17%; }
+  .item-one   { left: 30%; top: 37%; }
+  .item-four  { left: 70%; top: 36%; }
+  .item-five  { left:  10%; top: 65%; }
+  .item-three { left: 50%; top: 49%; }
+  .item-six   { left:  55%; top:75%; }
+  .item-seven { left: 75%; top: 80%; }
 }
 
 @media screen and (max-width: 704px) {
