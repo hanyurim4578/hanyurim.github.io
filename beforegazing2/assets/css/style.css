@@ -1,11 +1,10 @@
-		*{
+*{
  margin : 0;
  padding: 0;
  box-sizing: border-box;
 }
 
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap');
-
 
 
 html, body {
@@ -82,8 +81,10 @@ html {
   transform: translate(-50%, -50%);
 
   text-align: center;
-  font-size: 30px;
-  word-break: keep-all;   /* 단어 중간에서 끊기지 않게 */
+  font-size: clamp(18px, 2.2vw, 48px);  /* 1600px 너비에서 30px */
+  word-break: keep-all;     /* 단어 중간에서 끊기지 않게 */
+  width: max-content;       /* 넓을 때는 한 줄 */
+  max-width: 90vw;          /* 좁아지면 화면의 90%에서 줄바꿈 */
 
   opacity: 0;
   filter: blur(6px);

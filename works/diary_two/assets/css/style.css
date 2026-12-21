@@ -265,13 +265,16 @@ html {
 }
 
 
-/* 화면이 좁을 때는 글과 겹치지 않게 숨김 */
-@media (max-width: 1100px) {
-  .side-menu {
-    display: none;
-  }
+/* 창이 좁을 때는 옆 메뉴 숨김 */
+.hide-menu .side-menu {
+  display: none;
 }
 
+/* 상단바와 HOME은 화면을 줄여도 크기 고정 */
+.mainclick,
+.bottom-home {
+  zoom: var(--inv-zoom, 1);
+}
 
 @media screen and (max-width: 704px) {
 }

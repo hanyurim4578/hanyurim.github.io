@@ -75,7 +75,7 @@ function autoScroll(time) {
 
     if (pos < maxScroll) {
       pos += speed * delta / 1000;
-      window.scrollTo(0, pos);
+      window.scrollTo(window.scrollX, pos);
     }
   } else {
     pos = null;
@@ -240,8 +240,87 @@ function closeTextPopup() {
 }
 </script>
 
+<!-- 처음엔 화면에 맞추고, 브라우저 확대 시에는 그림 너비 유지 -->
+<script>
+(function () {
+  const img = document.querySelector(".yeonsang-full img");
+  if (!img) return;
 
+  let baseWidth = document.documentElement.clientWidth;  // 기준 너비 (스크롤바 제외)
+  let lastRatio = window.devicePixelRatio;
 
+  function apply() {
+    img.style.minWidth = baseWidth + "px";
+  }
+
+  apply();
+
+  window.addEventListener("resize", function () {
+    if (window.devicePixelRatio === lastRatio) {
+      // 창 크기만 바뀐 경우: 기준을 새로 잡아서 좌우바가 안 생기게
+      baseWidth = document.documentElement.clientWidth;
+    } else {
+      // 브라우저 확대/축소인 경우: 기준을 유지해서 그림이 같이 커지게
+      lastRatio = window.devicePixelRatio;
+    }
+    apply();
+  });
+})();
+</script>
+
+<!-- 마우스로 끌어서 이동 -->
+<script>
+(function () {
+  const CLICK_LIMIT = 5;   // 이 거리(px)보다 적게 움직이면 클릭으로 인정
+  const area = document.getElementById("randomTextArea");
+  let down = false, moved = 0, startX, startY, baseX, baseY;
+
+  // 이미지 기본 드래그(그림 복사 동작) 막기
+  area.querySelectorAll("img").forEach(function (img) {
+    img.setAttribute("draggable", "false");
+    img.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  });
+
+  area.addEventListener("pointerdown", function (e) {
+    if (e.button !== 0 || e.pointerType !== "mouse") return;   // 마우스 왼쪽만
+    down = true;
+    moved = 0;
+    startX = e.clientX;
+    startY = e.clientY;
+    baseX = window.scrollX;
+    baseY = window.scrollY;
+  });
+
+  window.addEventListener("pointermove", function (e) {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    moved = Math.max(moved, Math.hypot(dx, dy));
+
+    if (moved > CLICK_LIMIT) {
+      window.scrollTo(baseX - dx, baseY - dy);
+      area.classList.add("dragging");
+      lastManualScroll = Date.now();   // 끄는 동안 자동으로 내려가지 않게
+      pos = null;
+    }
+  });
+
+  function end() {
+    down = false;
+    area.classList.remove("dragging");
+  }
+  window.addEventListener("pointerup", end);
+  window.addEventListener("pointercancel", end);
+
+  // 끌었으면 팝업이 열리지 않게, 그냥 눌렀으면 그대로 팝업
+  area.addEventListener("click", function (e) {
+    if (moved > CLICK_LIMIT) {
+      e.stopPropagation();
+      e.preventDefault();
+    }
+  }, true);
+})();
+</script>
 
 	<script src="assets/js/script.js"></script>
 </body>

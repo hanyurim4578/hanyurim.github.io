@@ -64,9 +64,11 @@ html {
   left: 50%;
   transform: translate(-50%, -50%);
 
-  font-size: 30px;
+  font-size: clamp(18px, 2.2vw, 48px);  /* 1600px 너비에서 30px */
   text-align: center;
-  word-break: keep-all;   /* 단어 중간에서 끊기지 않게 */
+  word-break: keep-all;     /* 단어 중간에서 끊기지 않게 */
+  width: max-content;       /* 넓을 때는 한 줄 */
+  max-width: 90vw;          /* 좁아지면 화면의 90%에서 줄바꿈 */
 
   animation: fadeIn 2.5s ease forwards;
 }
@@ -99,9 +101,6 @@ html {
   text-align: center;
   padding: 0;
 }
-
-
-
 
 @media screen and (max-width: 704px) {
 }

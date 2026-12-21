@@ -66,10 +66,6 @@
 
 </div>
 
-<div class="gray-notice">
-  <i><p>더 많은 이야기가 궁금하시다면 이미지를 클릭해주세요.</p></i>
-</div>
-
 
 <div class="work-layout">
 
@@ -83,6 +79,10 @@
   </div>
 
 
+</div>
+
+<div class="gray-notice">
+  <i><p>더 많은 이야기가 궁금하시다면 이미지를 클릭해주세요.</p></i>
 </div>
 
 <div class="work-layout">
@@ -306,6 +306,26 @@
 <div class="bottom-home">
   <p class="space"><a href="../../index.html">HOME</a></p>
 </div>
+
+<script>
+(function () {
+  const BASE = 1600;        // 이 너비에서 지금 크기 그대로
+  const MIN = 0.85;         // 너무 작아지지 않게
+  const MAX = 1.5;          // 너무 커지지 않게
+  const HIDE_BELOW = 1300;  // 창이 이 너비보다 좁으면 옆 메뉴 숨김
+
+  function fit() {
+    const w = window.innerWidth;
+    const z = Math.min(MAX, Math.max(MIN, w / BASE));
+    document.documentElement.style.zoom = z;
+    document.documentElement.style.setProperty("--inv-zoom", 1 / z);   // 추가
+    document.documentElement.classList.toggle("hide-menu", w < HIDE_BELOW);
+  }
+
+  fit();
+  window.addEventListener("resize", fit);
+})();
+</script>
 
 
 

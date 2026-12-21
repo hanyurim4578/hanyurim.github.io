@@ -92,6 +92,7 @@
       
     </a>
   </div>
+</div>
 
 <!-- 첫페이지로 돌아가기 -->
 <div class="bottom-home">
@@ -100,16 +101,7 @@
 
 	<script src="assets/js/script.js"></script>
 
-	<script>
-  const worksContainer = document.querySelector('.works-container');
 
-  worksContainer.addEventListener('wheel', function(e) {
-    if (e.deltaY !== 0) {
-      e.preventDefault();
-      window.scrollBy(e.deltaY, 0);
-    }
-  }, { passive: false });
-</script>
 
 
 <script>
@@ -172,28 +164,7 @@
 })();
 </script>
 
-<script>
-(function () {
-  function centerScroll() {
-    const root = document.documentElement;
-    window.scrollTo((root.scrollWidth - root.clientWidth) / 2, 0);
-  }
 
-  if ("scrollRestoration" in history) {
-    history.scrollRestoration = "manual";
-  }
-
-  window.addEventListener("load", centerScroll);
-  window.addEventListener("pageshow", centerScroll);
-
-  let lastWidth = window.innerWidth;
-  window.addEventListener("resize", function () {
-    if (window.innerWidth === lastWidth) return;
-    lastWidth = window.innerWidth;
-    centerScroll();
-  });
-})();
-</script>
 
 
 </body>

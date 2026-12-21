@@ -59,12 +59,16 @@ html {
   scrollbar-gutter: stable;
 }
 
-/* 이미지 전체 영역 */
+/* 이미지 전체 영역: 16:9 구도 상자 */
 .image-area {
   position: relative;
-  flex: 1;
-  width: 100%;
-  min-height: 100vh;
+  flex: none;
+  width: min(100%, 177.78vh);    /* 100vw → 100% */
+  aspect-ratio: 16 / 9;          /* height 줄을 지우고 이걸로 */
+  min-height: 0;
+  margin: auto;
+  container-type: size;
+  --u: 0.0625cqw;
 }
 
 /* 기준점 = 초록 빈칸의 왼쪽 위 모서리 */
@@ -79,8 +83,8 @@ html {
 /* 이미지 공통 */
 .image-grid img {
   position: absolute;
-  width: 85px;
-  height: 85px;
+  width: calc(85 * var(--u));
+  height: calc(85 * var(--u));
   object-fit: cover;
   display: block;
   box-shadow: 0 1px 10px rgba(50, 55, 40, 0.09);
@@ -94,24 +98,23 @@ html {
 }
 
 .empty-box {
-  width: 85px;
-  height: 85px;
+  width: calc(85 * var(--u));
+  height: calc(85 * var(--u));
   background-color: #FFFFFF;
   box-shadow: 0 1px 10px rgba(50, 55, 40, 0.03);
 }
 
 
 /* 이미지별 위치 (빈칸 기준 left, top) */
-.image-grid img:nth-child(1) { left: -436px; top:   -9px; }  /* 회색 마블 */
-.image-grid img:nth-child(2) { left: -650px; top: -300px; }  /* 진초록 잎 */
-.image-grid img:nth-child(3) { left: -501px; top:   96px; }  /* 청록 줄무늬 */
-.image-grid img:nth-child(4) { left:  500px; top:   96px; }  /* 연초록 핑크 */
-.image-grid img:nth-child(5) { left:  166px; top:  300px; }  /* 초록 갈색 점 */
-.image-grid img:nth-child(6) { left: -244px; top:   96px; }  /* 갈색 초록 */
-.image-grid img:nth-child(7) { left: -146px; top:  158px; }  /* 진초록 베이지 */
-.image-grid img:nth-child(8) { left: -270px; top: -106px; }  /* 흰 바탕 청록 */
-.image-grid img:nth-child(9) { left:   72px; top: -220px; }  /* 회색 바탕 올리브 */
-
+.image-grid img:nth-child(1) { left: calc(-436 * var(--u)); top: calc(  -9 * var(--u)); }
+.image-grid img:nth-child(2) { left: calc(-650 * var(--u)); top: calc(-300 * var(--u)); }
+.image-grid img:nth-child(3) { left: calc(-501 * var(--u)); top: calc(  96 * var(--u)); }
+.image-grid img:nth-child(4) { left: calc( 500 * var(--u)); top: calc(  96 * var(--u)); }
+.image-grid img:nth-child(5) { left: calc( 166 * var(--u)); top: calc( 300 * var(--u)); }
+.image-grid img:nth-child(6) { left: calc(-244 * var(--u)); top: calc(  96 * var(--u)); }
+.image-grid img:nth-child(7) { left: calc(-146 * var(--u)); top: calc( 158 * var(--u)); }
+.image-grid img:nth-child(8) { left: calc(-270 * var(--u)); top: calc(-106 * var(--u)); }
+.image-grid img:nth-child(9) { left: calc(  72 * var(--u)); top: calc(-220 * var(--u)); }
 
 
 /* 이미지가 초록 박스 위를 지나가도록 */
@@ -149,26 +152,24 @@ html {
 
 .word {
   position: absolute;
-  width: 85px;          /* 이미지와 같은 크기의 칸 안에서 가운데 정렬 */
-  height: 85px;
+  width: calc(85 * var(--u));
+  height: calc(85 * var(--u));
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
+  font-size: max(10px, calc(15 * var(--u)));
   white-space: nowrap;
   user-select: none;
   pointer-events: none;
 }
 
 
-/* 각 글자 위치 = 해당 이미지의 위치 */
-.w-hanyurim-kr { left: -650px; top: -300px; }  /* 2번 */
-.w-hanyurim-en { left: -270px; top: -106px; }  /* 8번 */
-.w-works       { left: -501px; top:   96px; }  /* 3번 */
-.w-behind      { left: -244px; top:   96px; }  /* 6번 */
-.w-note        { left: -146px; top:  158px; }  /* 7번 */
-.w-pulmung     { left:  500px; top:   96px; }  /* 4번 */
-
+.w-hanyurim-kr { left: calc(-650 * var(--u)); top: calc(-300 * var(--u)); }
+.w-hanyurim-en { left: calc(-270 * var(--u)); top: calc(-106 * var(--u)); }
+.w-works       { left: calc(-501 * var(--u)); top: calc(  96 * var(--u)); }
+.w-behind      { left: calc(-244 * var(--u)); top: calc(  96 * var(--u)); }
+.w-note        { left: calc(-146 * var(--u)); top: calc( 158 * var(--u)); }
+.w-pulmung     { left: calc( 500 * var(--u)); top: calc(  96 * var(--u)); }
 
 
 /* 하단 HOME */
@@ -182,16 +183,13 @@ html {
 }
 
 html {
-  overflow-x: auto;    /* 좌우 스크롤 허용 */
-  overflow-y: hidden;  /* 위아래 스크롤은 막기 */
+  overflow: hidden;
+  scrollbar-gutter: stable;
 }
 
 body {
-  position: relative;  /* 그림과 숨은 글자가 같은 기준을 쓰도록 */
   margin: 0;
-  width: 100%;
-  min-width: 1620px;   /* 이보다 좁아지면 좌우바 생김 */
-  overflow: visible;
+  overflow: hidden;
 }
 
 @media screen and (max-width: 704px) {

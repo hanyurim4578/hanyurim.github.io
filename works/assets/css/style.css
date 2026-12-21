@@ -313,20 +313,42 @@ a {
   padding: 0;
 }
 
-/* 창을 줄여도 배치 유지 + 좌우 스크롤 */
+/* 화면 비율에 맞춰 구도 전체가 한 장면으로 자동 조절 */
 html {
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: hidden;
+  scrollbar-gutter: stable;
 }
 
 body {
-  overflow: visible;
+  margin: 0;
+  overflow: hidden;
   font-family: 'IBM Plex Sans KR', sans-serif;
 }
 
 .works-container {
-  width: 100%;
-  min-width: 1600px;   /* 이보다 좁아지면 배치는 그대로, 좌우바 생김 */
+  position: relative;
+  flex: none;
+  width: min(100%, 177.78vh);
+  height: auto;                 /* ← 이 줄 추가 */
+  aspect-ratio: 16 / 9;
+  margin: auto;
+  container-type: size;
+}
+
+/* 그림 크기 = 상자 높이의 비율 */
+.works-item img {
+  height: 31cqh;                  /* 기존 280px */
+  width: auto;
+}
+
+.item-five img {
+  height: 22cqh;                  /* 기존 200px */
+  width: auto;
+}
+
+/* 작품 제목 글씨도 같이 */
+.works-item .title {
+  font-size: max(11px, 1cqw);
 }
 
 @media screen and (max-width: 704px) {
